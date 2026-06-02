@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraTrack — Premium Daily Productivity & Wellness Tracker</title>
+  <meta name="description" content="AuraTrack is a beautiful, offline-capable glassmorphic daily tracker for habits, hydration, tasks, and mood analytics.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass-panel">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <!-- Calendar Check Icon SVG -->
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <polyline points="9 16 11 18 15 14"></polyline>
+          </svg>
+        </div>
+        <span class="brand-name">AuraTrack</span>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-link active" data-tab="dashboard">
+              <!-- Grid Layout Icon SVG -->
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="habits">
+              <!-- Flame Icon SVG -->
+              <svg viewBox="0 0 24 24">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+              <span>Habit Tracker</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="hydration">
+              <!-- Droplet Icon SVG -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+              <span>Hydration</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="mood">
+              <!-- Smile Icon SVG -->
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+              <span>Mood & Journal</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="analytics">
+              <!-- Bar Chart Icon SVG -->
+              <svg viewBox="0 0 24 24">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Analytics</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar" id="user-avatar">UR</div>
+        <div class="user-info">
+          <span class="user-name">User Track</span>
+          <span class="user-role">Aura Achiever</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header Row -->
+      <header class="top-header">
+        <div class="welcome-section">
+          <h1 id="welcome-title">Elevate Your Day</h1>
+          <p id="welcome-subtitle">Here is your wellness overview for today.</p>
+        </div>
+        <div class="date-badge" id="current-date-badge">
+          <!-- Calendar Icon -->
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="header-date">Tuesday, June 2</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD (Active by Default) -->
+      <section class="tracker-tabs-content active" id="tab-dashboard">
+        
+        <!-- Welcome Summary Glass Panel -->
+        <div class="glass-panel overview-panel">
+          <div class="overview-text">
+            <h2>Today's Progress</h2>
+            <p>You have completed <strong id="overall-percentage-txt" style="color: var(--color-emerald);">0%</strong> of your daily tracker items. Keep drinking water, check off your habits, and log your mood to maximize your daily Aura rating!</p>
+            <button class="action-btn" id="dashboard-cta-btn">
+              <span>View Analytics</span>
+              <svg style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5;" viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="progress-circle-container">
+            <svg width="130" height="130">
+              <!-- Background Circle Track -->
+              <circle cx="65" cy="65" r="54" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent"></circle>
+              <!-- Colored Progress Ring -->
+              <circle class="progress-ring-circle" id="dashboard-progress-ring" cx="65" cy="65" r="54" stroke="url(#indigoGrad)" stroke-width="8" fill="transparent" stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round"></circle>
+              <!-- SVG Gradient definition -->
+              <defs>
+                <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1"></stop>
+                  <stop offset="50%" stop-color="#a855f7"></stop>
+                  <stop offset="100%" stop-color="#ec4899"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="progress-circle-percentage">
+              <span id="dashboard-progress-txt">0%</span>
+              <span>AURA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Column Stats Overview -->
+        <div class="stats-row">
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Habits Done</span>
+            <span class="mini-stat-value emerald" id="stat-habits-done">0/0</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Water Logged</span>
+            <span class="mini-stat-value blue" id="stat-water-logged">0 ml</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">Today's Mood</span>
+            <span class="mini-stat-value amber" id="stat-mood-value">—</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-title">To-Dos Completed</span>
+            <span class="mini-stat-value indigo" id="stat-tasks-done">0/0</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Core Split Grid -->
+        <div class="dashboard-grid">
+          
+          <!-- Column Left: Quick Habits, Hydration, Mood -->
+          <div class="dashboard-habits-panel glass-panel">
+            <div class="panel-header">
+              <h2>Quick Habits Check-In</h2>
+              <span class="panel-action-link" id="nav-to-habits-tab">Manage Habits</span>
+            </div>
+            
+            <div class="habit-quick-list" id="dashboard-habit-list">
+              <!-- Habit rows dynamically populated by JS -->
+            </div>
+
+            <!-- Inline Hydration + Mood Small Widget Grid -->
+            <div class="interactive-widget-grid" style="margin-top: 10px;">
+              <!-- Small Water Widget -->
+              <div class="glass-panel water-widget" style="padding: 16px;">
+                <div class="water-visual">
+                  <div class="water-liquid" id="dash-water-liquid"></div>
+                </div>
+                <div class="water-info-label">
+                  <span class="water-amount" id="dash-water-amount">0 ml</span>
+                  <span class="water-target">Target: 2000 ml</span>
+                </div>
+                <div class="water-controls">
+                  <button class="water-btn" id="dash-water-minus">-</button>
+                  <button class="water-btn" id="dash-water-plus" style="background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.3);">+ 250</button>
+                </div>
+              </div>
+
+              <!-- Small Mood Widget -->
+              <div class="glass-panel mood-widget" style="padding: 16px;">
+                <span class="mood-title">How's your mood?</span>
+                <div class="mood-selector" id="dash-mood-selector">
+                  <button class="mood-emoji-btn" data-mood="5">
+                    <span class="emoji">😇</span>
+                    <span class="label">Great</span>
+                  </button>
+                  <button class="mood-emoji-btn" data-mood="3">
+                    <span class="emoji">😐</span>
+                    <span class="label">Okay</span>
+                  </button>
+                  <button class="mood-emoji-btn" data-mood="1">
+                    <span class="emoji">😔</span>
+                    <span class="label">Down</span>
+                  </button>
+                </div>
+                <textarea class="mood-reflection-input" id="dash-mood-journal" placeholder="Add a quick note about your day..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column Right: Daily Checklist Tasks -->
+          <div class="glass-panel tasks-panel">
+            <div class="panel-header">
+              <h2>Today's Focus</h2>
+              <span class="panel-action-link" id="clear-completed-tasks">Clear Completed</span>
+            </div>
+
+            <!-- Task List container -->
+            <div class="task-list-container" id="dashboard-task-list">
+              <!-- Dynamically populated tasks by JS -->
+            </div>
+
+            <!-- Task Form -->
+            <form class="add-task-form" id="add-task-form">
+              <input type="text" class="task-input" id="new-task-input" placeholder="Add a new goal..." required>
+              <select class="task-select" id="new-task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <button type="submit" class="task-add-btn">Add</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: HABITS MANAGER -->
+      <section class="tracker-tabs-content" id="tab-habits">
+        <div class="glass-panel habits-manager-panel">
+          <div class="panel-header">
+            <h2>Detailed Habit Tracker</h2>
+            <p style="color: var(--text-muted); font-size: 13.5px;">Create, edit, and review your daily self-improvement metrics.</p>
+          </div>
+
+          <!-- GitHub-style Contribution Grid -->
+          <div class="contribution-outer">
+            <div class="contribution-header">
+              <h3>Habit Contribution Grid (Past 30 Days)</h3>
+              <div class="contribution-grid-legend">
+                <span>Less</span>
+                <div class="legend-box level-0"></div>
+                <div class="legend-box level-1"></div>
+                <div class="legend-box level-2"></div>
+                <div class="legend-box level-3"></div>
+                <span>More Habits Done</span>
+              </div>
+            </div>
+            <div class="contribution-grid" id="habit-contribution-grid">
+              <!-- Grid Cells rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Habit Form and Edit Layout -->
+          <div class="habit-manager-layout">
+            <!-- Create Habit Box -->
+            <div class="glass-panel create-habit-box">
+              <h3 style="font-family: var(--font-outfit); font-size: 16px; font-weight: 700;">Create A New Custom Habit</h3>
+              
+              <div class="habit-form-group">
+                <label for="habit-title-input">Habit Name</label>
+                <input type="text" class="habit-input-text" id="habit-title-input" placeholder="e.g. Read 15 Pages, Morning Workout...">
+              </div>
+
+              <div class="habit-form-group">
+                <label>Category</label>
+                <div class="category-pill-select" id="habit-category-select">
+                  <div class="category-pill active health" data-category="health">Health & Body</div>
+                  <div class="category-pill fitness" data-category="fitness">Fitness</div>
+                  <div class="category-pill mind" data-category="mind">Mind & Soul</div>
+                  <div class="category-pill work" data-category="work">Work & Study</div>
+                </div>
+              </div>
+
+              <button class="habit-submit-btn" id="create-habit-submit">Create Habit</button>
+            </div>
+
+            <!-- Existing Habits list (with deletes) -->
+            <div class="glass-panel create-habit-box" style="background: rgba(0, 0, 0, 0.15);">
+              <h3 style="font-family: var(--font-outfit); font-size: 16px; font-weight: 700; margin-bottom: 8px;">Your Registered Habits</h3>
+              <div class="habit-editor-list" id="custom-habit-editor-list">
+                <!-- Managed habits dynamically listed here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HYDRATION LOG -->
+      <section class="tracker-tabs-content" id="tab-hydration">
+        <div class="glass-panel hydration-layout-panel">
+          <!-- Glass Left: Dynamic visualizer -->
+          <div class="glass-panel water-widget" style="padding: 30px;">
+            <h2 style="font-family: var(--font-outfit); font-size: 20px; font-weight: 700;">Log Water Intake</h2>
+            <div class="water-visual" style="width: 120px; height: 180px; border-width: 5px;">
+              <div class="water-liquid" id="detailed-water-liquid"></div>
+            </div>
+            
+            <div class="water-info-label" style="gap: 6px;">
+              <span class="water-amount" id="detailed-water-amount" style="font-size: 32px;">0 ml</span>
+              <span class="water-target" style="font-size: 14px;">Daily target: 2000 ml (8 glasses)</span>
+            </div>
+
+            <div class="water-controls" style="gap: 12px; margin-top: 10px;">
+              <button class="water-btn" id="detailed-water-minus" style="width: 46px; height: 46px;">-</button>
+              <button class="water-btn" id="detailed-water-plus-250" style="width: auto; padding: 0 16px; height: 46px; background: rgba(14, 165, 233, 0.1); border-color: rgba(14, 165, 233, 0.3);">+ 250 ml (Cup)</button>
+              <button class="water-btn" id="detailed-water-plus-500" style="width: auto; padding: 0 16px; height: 46px; background: rgba(14, 165, 233, 0.15); border-color: rgba(14, 165, 233, 0.45);">+ 500 ml (Bottle)</button>
+            </div>
+          </div>
+
+          <!-- Glass Right: History logs -->
+          <div class="glass-panel" style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-outfit); font-size: 18px; font-weight: 700;">Today's Hydration Logs</h3>
+            <div class="water-history-list" id="water-history-list">
+              <!-- Chronological logging dynamically added -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MOOD & JOURNAL -->
+      <section class="tracker-tabs-content" id="tab-mood">
+        <div class="glass-panel mood-layout-panel">
+          <!-- Glass Left: Mood entry form -->
+          <div class="glass-panel" style="display: flex; flex-direction: column; gap: 20px;">
+            <h2 style="font-family: var(--font-outfit); font-size: 20px; font-weight: 700;">Daily Mood & Journal</h2>
+            <p style="color: var(--text-muted); font-size: 13px; line-height: 1.4;">Express how your day has been. Logging details regularly builds insight in your Analytics panel.</p>
+
+            <div class="mood-selector" id="detailed-mood-selector" style="gap: 12px;">
+              <button class="mood-emoji-btn" data-mood="5">
+                <span class="emoji" style="font-size: 28px;">😇</span>
+                <span class="label" style="font-size: 10px;">Excellent</span>
+              </button>
+              <button class="mood-emoji-btn" data-mood="4">
+                <span class="emoji" style="font-size: 28px;">😊</span>
+                <span class="label" style="font-size: 10px;">Good</span>
+              </button>
+              <button class="mood-emoji-btn" data-mood="3">
+                <span class="emoji" style="font-size: 28px;">😐</span>
+                <span class="label" style="font-size: 10px;">Neutral</span>
+              </button>
+              <button class="mood-emoji-btn" data-mood="2">
+                <span class="emoji" style="font-size: 28px;">🥱</span>
+                <span class="label" style="font-size: 10px;">Tired</span>
+              </button>
+              <button class="mood-emoji-btn" data-mood="1">
+                <span class="emoji" style="font-size: 28px;">😔</span>
+                <span class="label" style="font-size: 10px;">Down</span>
+              </button>
+            </div>
+
+            <div class="habit-form-group">
+              <label for="detailed-mood-journal-input">What's on your mind today?</label>
+              <textarea class="mood-reflection-input" id="detailed-mood-journal-input" style="min-height: 140px; font-size: 14px;" placeholder="Write a short summary of accomplishments, frustrations, or thoughts..."></textarea>
+            </div>
+
+            <button class="action-btn" id="save-mood-journal-btn" style="padding: 14px; display: block; font-weight: 700; text-align: center;">Save Log</button>
+          </div>
+
+          <!-- Glass Right: History logs of Moods -->
+          <div class="glass-panel" style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-family: var(--font-outfit); font-size: 18px; font-weight: 700;">Mood & Reflection History</h3>
+            <div class="mood-history-list" id="mood-history-list">
+              <!-- Logs loaded via LocalStorage in JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ANALYTICS DASHBOARD -->
+      <section class="tracker-tabs-content" id="tab-analytics">
+        <div class="glass-panel habits-manager-panel">
+          <div class="panel-header">
+            <h2>Track Performance Insights</h2>
+            <p style="color: var(--text-muted); font-size: 13.5px;">Explore streaks, completion logs, and habits breakdowns across your daily routine.</p>
+          </div>
+
+          <div class="analytics-dashboard-grid">
+            <!-- Habit Streaks card -->
+            <div class="glass-panel chart-card">
+              <span class="chart-card-title">Habit Streaks Tracker</span>
+              <div style="display: flex; flex-direction: column; gap: 12px;" id="analytics-streaks-container">
+                <!-- Streak listings populated by JS -->
+              </div>
+            </div>
+
+            <!-- Hydration Summary card -->
+            <div class="glass-panel chart-card" style="align-items: center; justify-content: center; text-align: center;">
+              <span class="chart-card-title" style="align-self: flex-start;">Weekly Hydration Volume</span>
+              <div style="font-size: 42px; font-family: var(--font-outfit); font-weight: 800; color: var(--color-blue); margin-top: 10px;" id="analytics-water-total-avg">0 ml</div>
+              <span style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Average daily intake this week</span>
+              <div style="width: 100%; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); position: relative; overflow: hidden;">
+                <div id="analytics-water-progress-bar" style="height: 100%; background: var(--grad-water); width: 0%; transition: width 0.6s ease;"></div>
+              </div>
+              <span style="font-size: 11px; color: var(--text-dim); margin-top: 8px;" id="analytics-water-target-percent">0% of target met</span>
+            </div>
+
+            <!-- Mood Breakdown Pie chart -->
+            <div class="glass-panel chart-card">
+              <span class="chart-card-title">Aura Mood Distribution</span>
+              <div class="mood-pie-chart-wrap">
+                <div class="mood-pie-chart" id="analytics-mood-pie"></div>
+                <div class="mood-legend">
+                  <div class="mood-legend-item">
+                    <div class="mood-legend-dot" style="background: var(--color-emerald);"></div>
+                    <span>Excellent / Good</span>
+                  </div>
+                  <div class="mood-legend-item">
+                    <div class="mood-legend-dot" style="background: var(--color-indigo);"></div>
+                    <span>Neutral</span>
+                  </div>
+                  <div class="mood-legend-item">
+                    <div class="mood-legend-dot" style="background: var(--color-amber);"></div>
+                    <span>Tired</span>
+                  </div>
+                  <div class="mood-legend-item">
+                    <div class="mood-legend-dot" style="background: var(--color-rose);"></div>
+                    <span>Down</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
